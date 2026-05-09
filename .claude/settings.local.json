@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.newspeciespodcast.net)",
+      "Bash(npm install *)",
+      "Bash(PATH_PREFIX=/newspecies/ npx eleventy)",
+      "PowerShell($env:PATH_PREFIX = \"/newspecies/\"; npx eleventy 2>&1 | Select-Object -Last 12)"
+    ]
+  }
+}

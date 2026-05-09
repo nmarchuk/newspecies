@@ -1,0 +1,211 @@
+---
+layout: blog_layout.html
+title: episodes
+---
+
+<div class="container">
+    <h2>Episodes</h2>
+    <p>Click to read about each episode!</p>
+    <div id="all-episodes" class="episode-list-full">
+        <p>Loading episodes…</p>
+    </div>
+    <div id="pagination" class="pagination" hidden>
+        <button id="prev-page" type="button" class="button small">← prev</button>
+        <span id="page-indicator"></span>
+        <button id="next-page" type="button" class="button small">next →</button>
+    </div>
+</div>
+
+<script>
+(function () {
+    const FEED_URL = 'https://anchor.fm/s/3a86c1f0/podcast/rss';
+    const PROXY = 'https://corsproxy.io/?';
+    const PAGE_SIZE = 20;
+    const ITUNES_NS = 'http://www.itunes.com/dtds/podcast-1.0.dtd';
+
+    const target = document.getElementById('all-episodes');
+    const pagination = document.getElementById('pagination');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const pageIndicator = document.getElementById('page-indicator');
+
+    let allItems = [];
+    let currentPage = 0;
+    let fallbackImage = null;
+
+    function formatDuration(raw) {
+        if (!raw) return '';
+        const trimmed = raw.trim();
+        let h = 0, m = 0, s = 0;
+        if (/^\d+$/.test(trimmed)) {
+            const total = parseInt(trimmed, 10);
+            h = Math.floor(total / 3600);
+            m = Math.floor((total % 3600) / 60);
+            s = total % 60;
+        } else {
+            const parts = trimmed.split(':').map(function (p) { return parseInt(p, 10); });
+            if (parts.some(isNaN)) return trimmed;
+            if (parts.length === 3) { h = parts[0]; m = parts[1]; s = parts[2]; }
+            else if (parts.length === 2) { m = parts[0]; s = parts[1]; }
+            else { s = parts[0]; }
+        }
+        if (h > 0 && m > 0) return h + 'h ' + m + 'm';
+        if (h > 0) return h + 'h';
+        if (m > 0) return m + 'm';
+        return s + 's';
+    }
+
+    function buildEpisode(item) {
+        const titleEl = item.querySelector('title');
+        const linkEl = item.querySelector('link');
+        const pubDateEl = item.querySelector('pubDate');
+        const descEl = item.querySelector('description');
+        const imageEl = item.getElementsByTagNameNS(ITUNES_NS, 'image')[0];
+        const durationEl = item.getElementsByTagNameNS(ITUNES_NS, 'duration')[0];
+
+        const title = titleEl ? titleEl.textContent : 'Untitled';
+        const imageUrl = (imageEl && imageEl.getAttribute('href')) || fallbackImage;
+
+        const details = document.createElement('details');
+        details.className = 'episode';
+
+        const summary = document.createElement('summary');
+
+        if (imageUrl) {
+            const img = document.createElement('img');
+            img.className = 'ep-thumb';
+            img.src = imageUrl;
+            img.alt = title;
+            img.loading = 'lazy';
+            summary.appendChild(img);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'ep-meta';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'ep-title';
+        titleSpan.textContent = title;
+        meta.appendChild(titleSpan);
+
+        const info = document.createElement('span');
+        info.className = 'ep-info';
+
+        if (pubDateEl) {
+            const d = new Date(pubDateEl.textContent);
+            if (!isNaN(d)) {
+                const dateSpan = document.createElement('span');
+                dateSpan.className = 'ep-date';
+                dateSpan.textContent = d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+                info.appendChild(dateSpan);
+            }
+        }
+
+        if (durationEl) {
+            const formatted = formatDuration(durationEl.textContent);
+            if (formatted) {
+                const durSpan = document.createElement('span');
+                durSpan.className = 'ep-duration';
+                durSpan.textContent = formatted;
+                info.appendChild(durSpan);
+            }
+        }
+
+        if (info.childNodes.length) meta.appendChild(info);
+        summary.appendChild(meta);
+        details.appendChild(summary);
+
+        const body = document.createElement('div');
+        body.className = 'ep-body';
+
+        const enclosureEl = item.querySelector('enclosure');
+        const audioUrl = enclosureEl ? enclosureEl.getAttribute('url') : null;
+        if (audioUrl) {
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.preload = 'none';
+            audio.className = 'ep-player';
+            audio.src = audioUrl;
+            body.appendChild(audio);
+        }
+
+        if (descEl && descEl.textContent.trim()) {
+            const descDiv = document.createElement('div');
+            descDiv.className = 'ep-description';
+            descDiv.innerHTML = descEl.textContent;
+            body.appendChild(descDiv);
+        }
+
+        if (linkEl && linkEl.textContent) {
+            const linkP = document.createElement('p');
+            const a = document.createElement('a');
+            a.href = linkEl.textContent;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.className = 'a inline';
+            a.textContent = 'Listen →';
+            linkP.appendChild(a);
+            body.appendChild(linkP);
+        }
+
+        details.appendChild(body);
+        return details;
+    }
+
+    function renderPage() {
+        const totalPages = Math.ceil(allItems.length / PAGE_SIZE);
+        const start = currentPage * PAGE_SIZE;
+        const end = start + PAGE_SIZE;
+        const pageItems = allItems.slice(start, end);
+
+        target.innerHTML = '';
+        pageItems.forEach(function (item) {
+            target.appendChild(buildEpisode(item));
+        });
+
+        if (totalPages > 1) {
+            pagination.hidden = false;
+            pageIndicator.textContent = 'Page ' + (currentPage + 1) + ' of ' + totalPages;
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= totalPages - 1;
+        } else {
+            pagination.hidden = true;
+        }
+    }
+
+    prevBtn.addEventListener('click', function () {
+        if (currentPage > 0) {
+            currentPage--;
+            renderPage();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    nextBtn.addEventListener('click', function () {
+        const totalPages = Math.ceil(allItems.length / PAGE_SIZE);
+        if (currentPage < totalPages - 1) {
+            currentPage++;
+            renderPage();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    fetch(PROXY + encodeURIComponent(FEED_URL))
+        .then(function (r) { return r.text(); })
+        .then(function (xml) {
+            const doc = new DOMParser().parseFromString(xml, 'application/xml');
+            const channel = doc.querySelector('channel');
+            if (channel) {
+                const channelImg = channel.getElementsByTagNameNS(ITUNES_NS, 'image')[0];
+                if (channelImg) fallbackImage = channelImg.getAttribute('href');
+            }
+            allItems = Array.from(doc.querySelectorAll('item'));
+            if (!allItems.length) throw new Error('No episodes found');
+            renderPage();
+        })
+        .catch(function (err) {
+            target.innerHTML = '<p>Could not load episodes right now.</p>';
+            console.error('Episode feed error:', err);
+        });
+})();
+</script>

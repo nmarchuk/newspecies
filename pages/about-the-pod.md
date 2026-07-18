@@ -1,5 +1,4 @@
 ---
-layout: info_page.html
 title: about the pod
 heading: About the Podcast
 blocks:

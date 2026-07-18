@@ -143,63 +143,24 @@ content:
             type: boolean
             default: false
 
-  - name: about
-    label: About the Pod
-    type: file
-    path: about-the-pod.md
-    format: yaml-frontmatter
-    fields:
-      - name: title
-        component: page_title
-      - name: heading
-        component: page_heading
-      - name: blocks
-        component: page_blocks
 
-  - name: transcripts
-    label: Transcripts
-    type: file
-    path: transcripts.md
+  - name: pages
+    label: Pages
+    type: collection
+    path: pages
     format: yaml-frontmatter
-    fields:
-      - name: title
-        component: page_title
-      - name: heading
-        component: page_heading
-      - name: blocks
-        component: page_blocks
-
-  - name: contact
-    label: Contact Us
-    type: file
-    path: contact-us.md
-    format: yaml-frontmatter
-    fields:
-      - name: title
-        component: page_title
-      - name: heading
-        component: page_heading
-      - name: blocks
-        component: page_blocks
-
-  - name: bonus
-    label: Bonus Episodes
-    type: file
-    path: bonus-episodes.md
-    format: yaml-frontmatter
-    fields:
-      - name: title
-        component: page_title
-      - name: heading
-        component: page_heading
-      - name: blocks
-        component: page_blocks
-
-  - name: espanol
-    label: En Español
-    type: file
-    path: new-species-en-espanol.md
-    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, heading]
+      primary: title
+      sort: [title]
+      default:
+        sort: title
+        order: asc
+    exclude:
+      - pages.json
     fields:
       - name: title
         component: page_title

@@ -1,5 +1,4 @@
 ---
-layout: info_page.html
 title: contact us
 heading: Are you a scientist with a recently published species?
 blocks:

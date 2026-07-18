@@ -1,0 +1,4 @@
+{
+  "layout": "info_page.html",
+  "permalink": "/{{ page.fileSlug }}/"
+}

@@ -1,5 +1,4 @@
 ---
-layout: info_page.html
 title: transcripts
 heading: Transcripts
 blocks:

@@ -1,5 +1,4 @@
 ---
-layout: info_page.html
 title: en español
 heading: New Species Podcast en Español
 blocks:

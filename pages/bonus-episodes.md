@@ -1,5 +1,4 @@
 ---
-layout: info_page.html
 title: bonus episodes
 heading: Find New Species Bonus Episodes on Patreon!
 blocks:

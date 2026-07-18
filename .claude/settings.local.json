@@ -4,7 +4,11 @@
       "WebFetch(domain:www.newspeciespodcast.net)",
       "Bash(npm install *)",
       "Bash(PATH_PREFIX=/newspecies/ npx eleventy)",
-      "PowerShell($env:PATH_PREFIX = \"/newspecies/\"; npx eleventy 2>&1 | Select-Object -Last 12)"
+      "PowerShell($env:PATH_PREFIX = \"/newspecies/\"; npx eleventy 2>&1 | Select-Object -Last 12)",
+      "Bash(cd *)",
+      "Bash(git rm *)",
+      "Bash(rm -rf _site)",
+      "Bash(npm run *)"
     ]
   }
 }

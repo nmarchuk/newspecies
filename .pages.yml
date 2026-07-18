@@ -1,11 +1,153 @@
-media: media
+media:
+  input: assets
+  output: /assets
+  categories: [image]
+  rename: safe
+
+settings:
+  content: true
+
 content:
-  - name: pages
-    label: Pages
-    type: collection
-    path: docs
+  - name: about
+    label: About the Pod
+    type: file
+    path: about-the-pod.md
+    format: yaml-frontmatter
     fields:
       - name: title
+        label: Nav & browser tab title
         type: string
+        required: true
+        description: Lowercase, matches the site navigation (e.g. "about the pod").
+      - name: heading
+        label: Page heading
+        type: string
+        required: true
       - name: body
+        label: Page text
         type: rich-text
+
+  - name: transcripts
+    label: Transcripts
+    type: file
+    path: transcripts.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Nav & browser tab title
+        type: string
+        required: true
+        description: Lowercase, matches the site navigation.
+      - name: heading
+        label: Page heading
+        type: string
+        required: true
+      - name: body
+        label: Page text
+        type: rich-text
+
+  - name: contact
+    label: Contact Us
+    type: file
+    path: contact-us.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Nav & browser tab title
+        type: string
+        required: true
+        description: Lowercase, matches the site navigation.
+      - name: heading
+        label: Page heading
+        type: string
+        required: true
+      - name: body
+        label: Page text
+        type: rich-text
+
+  - name: bonus
+    label: Bonus Episodes
+    type: file
+    path: bonus-episodes.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Nav & browser tab title
+        type: string
+        required: true
+        description: Lowercase, matches the site navigation.
+      - name: heading
+        label: Page heading
+        type: string
+        required: true
+      - name: body
+        label: Page text
+        type: rich-text
+      - name: button
+        label: Patreon button
+        type: object
+        fields:
+          - name: url
+            label: Link
+            type: string
+          - name: label
+            label: Button text
+            type: string
+            description: An arrow is added automatically.
+          - name: style
+            label: Style
+            type: select
+            default: button
+            options:
+              values:
+                - value: button
+                  label: Filled button
+                - value: inline
+                  label: Plain text link
+
+  - name: espanol
+    label: En Español
+    type: file
+    path: new-species-en-espanol.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Nav & browser tab title
+        type: string
+        required: true
+        description: Lowercase, matches the site navigation.
+      - name: heading
+        label: Page heading
+        type: string
+        required: true
+      - name: body
+        label: Page text
+        type: rich-text
+      - name: spotify_embed
+        label: Spotify player
+        type: string
+        description: >-
+          Spotify embed URL. On Spotify choose Share, then Embed, and copy the
+          src that starts with https://open.spotify.com/embed/. Leave blank to
+          hide the player.
+      - name: button
+        label: Episode link
+        type: object
+        fields:
+          - name: url
+            label: Link
+            type: string
+          - name: label
+            label: Link text
+            type: string
+            description: An arrow is added automatically.
+          - name: style
+            label: Style
+            type: select
+            default: inline
+            options:
+              values:
+                - value: button
+                  label: Filled button
+                - value: inline
+                  label: Plain text link

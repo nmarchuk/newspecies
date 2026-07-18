@@ -11,5 +11,5 @@ blocks:
 
 
       This podcast was created by Brian Patrick, and is edited and produced by
-      Zoe Albion. The New Species website was made by Livia Miller.
+      Zoe Albion. The New Species website was made by Nicholas Marchuk.
 ---

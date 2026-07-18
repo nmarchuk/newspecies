@@ -2,26 +2,42 @@
 layout: blog_layout.html
 ---
 <div class="container">
-    <h2>{{ heading | default: title }}</h2>
+    {% if heading %}<h2>{{ heading }}</h2>{% endif %}
 
-    {{ content }}
+    {% for block in blocks %}
+        {% case block.type %}
 
-    {% if spotify_embed %}
-    <iframe class="spotify-embed"
-            src="{{ spotify_embed }}"
-            width="100%"
-            height="232"
-            frameborder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"></iframe>
-    {% endif %}
+        {% when "text" %}
+            {{ block.body | markdown }}
 
-    {% if button.url %}
-    <p>
-        <a class="{% if button.style == 'inline' %}a inline{% else %}patreon-button{% endif %}"
-           target="_blank" rel="noopener" href="{{ button.url }}">
-            {{ button.label | default: "Learn more" }} →
-        </a>
-    </p>
-    {% endif %}
+        {% when "subheading" %}
+            <h3>{{ block.text }}</h3>
+
+        {% when "spotify" %}
+            <iframe class="spotify-embed"
+                    src="{{ block.url }}"
+                    width="100%"
+                    height="{{ block.height | default: 232 }}"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"></iframe>
+
+        {% when "button" %}
+            <p>
+                <a class="{% if block.style == 'inline' %}a inline{% else %}patreon-button{% endif %}"
+                   {% unless block.same_tab %}target="_blank" rel="noopener"{% endunless %}
+                   href="{{ block.url }}">{{ block.label }}{% if block.arrow != false %} →{% endif %}</a>
+            </p>
+
+        {% when "image" %}
+            <div class="image_box">
+                <img src="{{ block.src }}" alt="{{ block.alt }}">
+            </div>
+            {% if block.caption %}<p class="ep-date">{{ block.caption }}</p>{% endif %}
+
+        {% when "embed" %}
+            {{ block.html }}
+
+        {% endcase %}
+    {% endfor %}
 </div>

@@ -5,7 +5,115 @@ media:
   rename: safe
 
 settings:
-  content: true
+  content:
+    merge: true
+
+components:
+  page_blocks:
+    type: block
+    label: Page content
+    list: true
+    blockKey: type
+    description: Add, remove and reorder the sections that make up this page.
+    blocks:
+      - name: text
+        label: Text
+        fields:
+          - name: body
+            label: Text
+            type: rich-text
+
+      - name: subheading
+        label: Subheading
+        fields:
+          - name: text
+            label: Subheading
+            type: string
+            required: true
+
+      - name: spotify
+        label: Spotify player
+        fields:
+          - name: url
+            label: Spotify embed URL
+            type: string
+            required: true
+            description: >-
+              On Spotify choose Share, then Embed, and copy the src that starts
+              with https://open.spotify.com/embed/
+          - name: height
+            label: Height in pixels
+            type: number
+            default: 232
+            description: 232 suits a single episode; use 380 for a full show.
+
+      - name: button
+        label: Button or link
+        fields:
+          - name: label
+            label: Text
+            type: string
+            required: true
+          - name: url
+            label: Link
+            type: string
+            required: true
+          - name: style
+            label: Style
+            type: select
+            default: button
+            options:
+              values:
+                - name: button
+                  label: Filled button
+                - name: inline
+                  label: Plain text link
+          - name: arrow
+            label: Show arrow
+            type: boolean
+            default: true
+          - name: same_tab
+            label: Open in the same tab
+            type: boolean
+            default: false
+            description: Leave off for links to other websites.
+
+      - name: image
+        label: Image
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: Description for screen readers
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+
+      - name: embed
+        label: Custom embed (advanced)
+        fields:
+          - name: html
+            label: HTML
+            type: code
+            options:
+              language: html
+            description: Pasted embed code. Only use code from sources you trust.
+
+  page_title:
+    type: string
+    label: Nav & browser tab title
+    required: true
+    description: Lowercase, matches the site navigation (e.g. "about the pod").
+
+  page_heading:
+    type: string
+    label: Page heading
+    required: true
+    description: The large heading at the top of the page. Leave blank for none.
 
 content:
   - name: about
@@ -15,17 +123,11 @@ content:
     format: yaml-frontmatter
     fields:
       - name: title
-        label: Nav & browser tab title
-        type: string
-        required: true
-        description: Lowercase, matches the site navigation (e.g. "about the pod").
+        component: page_title
       - name: heading
-        label: Page heading
-        type: string
-        required: true
-      - name: body
-        label: Page text
-        type: rich-text
+        component: page_heading
+      - name: blocks
+        component: page_blocks
 
   - name: transcripts
     label: Transcripts
@@ -34,17 +136,11 @@ content:
     format: yaml-frontmatter
     fields:
       - name: title
-        label: Nav & browser tab title
-        type: string
-        required: true
-        description: Lowercase, matches the site navigation.
+        component: page_title
       - name: heading
-        label: Page heading
-        type: string
-        required: true
-      - name: body
-        label: Page text
-        type: rich-text
+        component: page_heading
+      - name: blocks
+        component: page_blocks
 
   - name: contact
     label: Contact Us
@@ -53,17 +149,11 @@ content:
     format: yaml-frontmatter
     fields:
       - name: title
-        label: Nav & browser tab title
-        type: string
-        required: true
-        description: Lowercase, matches the site navigation.
+        component: page_title
       - name: heading
-        label: Page heading
-        type: string
-        required: true
-      - name: body
-        label: Page text
-        type: rich-text
+        component: page_heading
+      - name: blocks
+        component: page_blocks
 
   - name: bonus
     label: Bonus Episodes
@@ -72,38 +162,11 @@ content:
     format: yaml-frontmatter
     fields:
       - name: title
-        label: Nav & browser tab title
-        type: string
-        required: true
-        description: Lowercase, matches the site navigation.
+        component: page_title
       - name: heading
-        label: Page heading
-        type: string
-        required: true
-      - name: body
-        label: Page text
-        type: rich-text
-      - name: button
-        label: Patreon button
-        type: object
-        fields:
-          - name: url
-            label: Link
-            type: string
-          - name: label
-            label: Button text
-            type: string
-            description: An arrow is added automatically.
-          - name: style
-            label: Style
-            type: select
-            default: button
-            options:
-              values:
-                - value: button
-                  label: Filled button
-                - value: inline
-                  label: Plain text link
+        component: page_heading
+      - name: blocks
+        component: page_blocks
 
   - name: espanol
     label: En Español
@@ -112,42 +175,8 @@ content:
     format: yaml-frontmatter
     fields:
       - name: title
-        label: Nav & browser tab title
-        type: string
-        required: true
-        description: Lowercase, matches the site navigation.
+        component: page_title
       - name: heading
-        label: Page heading
-        type: string
-        required: true
-      - name: body
-        label: Page text
-        type: rich-text
-      - name: spotify_embed
-        label: Spotify player
-        type: string
-        description: >-
-          Spotify embed URL. On Spotify choose Share, then Embed, and copy the
-          src that starts with https://open.spotify.com/embed/. Leave blank to
-          hide the player.
-      - name: button
-        label: Episode link
-        type: object
-        fields:
-          - name: url
-            label: Link
-            type: string
-          - name: label
-            label: Link text
-            type: string
-            description: An arrow is added automatically.
-          - name: style
-            label: Style
-            type: select
-            default: inline
-            options:
-              values:
-                - value: button
-                  label: Filled button
-                - value: inline
-                  label: Plain text link
+        component: page_heading
+      - name: blocks
+        component: page_blocks

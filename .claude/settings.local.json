@@ -13,7 +13,8 @@
       "Skill(artifact-design)",
       "WebFetch(domain:pagescms.org)",
       "Bash(python -c \"import yaml,sys; d=yaml.safe_load\\(open\\('.pages.yml'\\)\\); print\\('YAML OK'\\); print\\('entries:', [c['name'] for c in d['content']]\\); print\\('media:', d['media']\\)\")",
-      "Bash(node -e ' *)"
+      "Bash(node -e ' *)",
+      "WebFetch(domain:raw.githubusercontent.com)"
     ]
   }
 }

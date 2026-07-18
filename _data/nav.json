@@ -1,0 +1,10 @@
+{
+  "links": [
+    { "label": "en español", "url": "/new-species-en-espanol/" },
+    { "label": "episodes", "url": "/all-episodes/" },
+    { "label": "transcripts", "url": "/transcripts/" },
+    { "label": "bonus episodes", "url": "/bonus-episodes/" },
+    { "label": "about", "url": "/about-the-pod/" },
+    { "label": "contact us", "url": "/contact-us/" }
+  ]
+}

@@ -114,6 +114,35 @@ components:
     description: The large title at the top of the page.
 
 content:
+  - name: nav
+    label: Navigation menu
+    type: file
+    path: _data/nav.json
+    format: json
+    fields:
+      - name: links
+        label: Menu links
+        type: object
+        list: true
+        description: Add, remove and drag to reorder the links across the top of every page.
+        fields:
+          - name: label
+            label: Text
+            type: string
+            required: true
+            description: Lowercase, e.g. "bonus episodes".
+          - name: url
+            label: Link
+            type: string
+            required: true
+            description: >-
+              A page on this site starts and ends with a slash, e.g.
+              /transcripts/ — or paste a full https:// address for another site.
+          - name: new_tab
+            label: Open in a new tab
+            type: boolean
+            default: false
+
   - name: about
     label: About the Pod
     type: file

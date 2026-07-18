@@ -28,17 +28,10 @@
             <nav class="nav">
                 <h2>
                 <ul class="nav-list">
-                    <li><a href="{{ "/new-species-en-espanol/" | url }}">en español</a></li>
-                    <li>|</li>
-                    <li><a href="{{ "/all-episodes/" | url }}">episodes</a></li>
-                    <li>|</li>
-                    <li><a href="{{ "/transcripts/" | url }}">transcripts</a></li>
-                    <li>|</li>
-                    <li><a href="{{ "/bonus-episodes/" | url }}">bonus episodes</a></li>
-                    <li>|</li>
-                    <li><a href="{{ "/about-the-pod/" | url }}">about</a></li>
-                    <li>|</li>
-                    <li><a href="{{ "/contact-us/" | url }}">contact us</a></li>
+                    {% for link in nav.links %}
+                    <li><a href="{{ link.url | url }}"{% if link.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ link.label }}</a></li>
+                    {% unless forloop.last %}<li>|</li>{% endunless %}
+                    {% endfor %}
                 </ul>
                 </h2>
             </nav>

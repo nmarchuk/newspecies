@@ -5,7 +5,7 @@
     --b-color: #c49593;
     --c-color: #f5f3ef;
     --t-color: #525d80;
-    --g-color: #db8e1b;
+    --g-color: #9c6210;
 }
 
 body {
@@ -300,15 +300,16 @@ button {
 .listen-links a {
     display: inline-block;
     padding: 8px 16px;
+    background-color: var(--g-color);
     border: 2px solid var(--g-color);
-    color: var(--t-color);
+    color: var(--c-color);
     text-decoration: none;
     font-size: 1rem;
 }
 
 .listen-links a:hover {
-    background-color: var(--g-color);
-    color: var(--c-color);
+    background-color: transparent;
+    color: var(--g-color);
     text-decoration: none;
 }
 

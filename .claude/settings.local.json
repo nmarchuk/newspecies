@@ -8,7 +8,9 @@
       "Bash(cd *)",
       "Bash(git rm *)",
       "Bash(rm -rf _site)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(python -)",
+      "Skill(artifact-design)"
     ]
   }
 }

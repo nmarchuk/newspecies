@@ -14,7 +14,7 @@ components:
     label: Page content
     list: true
     blockKey: type
-    description: Add, remove and reorder the sections that make up this page.
+    description: Add, remove and reorder each section.
     blocks:
       - name: text
         label: Text
@@ -45,7 +45,6 @@ components:
             label: Height in pixels
             type: number
             default: 232
-            description: 232 suits a single episode; use 380 for a full show.
 
       - name: button
         label: Button or link
@@ -73,10 +72,9 @@ components:
             type: boolean
             default: true
           - name: same_tab
-            label: Open in the same tab
+            label: Open link in the same tab
             type: boolean
             default: false
-            description: Leave off for links to other websites.
 
       - name: image
         label: Image
@@ -94,26 +92,26 @@ components:
             type: string
 
       - name: embed
-        label: Custom embed (advanced)
+        label: Custom embed
         fields:
           - name: html
             label: HTML
             type: code
             options:
               language: html
-            description: Pasted embed code. Only use code from sources you trust.
+            description: Pasted embed code.
 
   page_title:
     type: string
     label: Nav & browser tab title
     required: true
-    description: Lowercase, matches the site navigation (e.g. "about the pod").
+    description: Typically lowercase to match the site navigation bar.
 
   page_heading:
     type: string
     label: Page heading
     required: true
-    description: The large heading at the top of the page. Leave blank for none.
+    description: The large title at the top of the page.
 
 content:
   - name: about

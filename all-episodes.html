@@ -210,5 +210,17 @@ title: episodes
             target.innerHTML = '<p>Could not load episodes right now.</p>';
             console.error('Episode feed error:', err);
         });
+
+    // Reinitialize cache because of issues when using back/forward on mobile
+    window.addEventListener('pageshow', function (event) {
+        if (!event.persisted) return;
+        target.querySelectorAll('img.ep-thumb').forEach(function (img) {
+            if (!img.complete || img.naturalWidth === 0) {
+                const src = img.src;
+                img.removeAttribute('src');
+                img.src = src;
+            }
+        });
+    });
 })();
 </script>

@@ -23,13 +23,16 @@ title: welcome
 
 <script>
 (function () {
-    const FEED_URL = 'https://anchor.fm/s/3a86c1f0/podcast/rss';
-    const PROXY = 'https://corsproxy.io/?';
+    // Same-origin Pages Function that proxies the podcast RSS (see functions/feed.js).
+    const FEED_URL = '/feed';
     const MAX_EPISODES = 5;
     const target = document.getElementById('recent-episodes');
 
-    fetch(PROXY + encodeURIComponent(FEED_URL))
-        .then(function (r) { return r.text(); })
+    fetch(FEED_URL)
+        .then(function (r) {
+            if (!r.ok) throw new Error('Feed request failed: ' + r.status);
+            return r.text();
+        })
         .then(function (xml) {
             const doc = new DOMParser().parseFromString(xml, 'application/xml');
             const items = Array.from(doc.querySelectorAll('item')).slice(0, MAX_EPISODES);

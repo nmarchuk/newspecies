@@ -5,6 +5,19 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="{{ stylesheet | default: '/style_light.css' | url }}">
         <title>{{ title | default: " home" }} | New Species Podcast</title>
+
+        <meta name="description" content="{{ description | default: site.description }}">
+
+        <!-- Social share previews (Facebook, Bluesky, iMessage, etc.) -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="New Species Podcast">
+        <meta property="og:title" content="{{ title | default: 'home' }} | New Species Podcast">
+        <meta property="og:description" content="{{ description | default: site.description }}">
+        <meta property="og:image" content="{{ site.url }}/assets/hero.jpg">
+        <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <link rel="icon" href="{{ '/assets/favicon.jpg' | url }}">
     </head>
     <body>
         <div class="head">

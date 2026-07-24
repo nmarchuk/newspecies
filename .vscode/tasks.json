@@ -4,8 +4,18 @@
   // Run it: Terminal > Run Task… > "Dev: site + /feed (Cloudflare)"
   //   or Ctrl+Shift+B (it's the default build task).
   // The site is served at http://localhost:8788
+  //
+  // Note: no "&&" chaining here — VSCode runs tasks in PowerShell, which does
+  // not support it. The one-shot build is a separate task instead.
   "version": "2.0.0",
   "tasks": [
+    {
+      "label": "eleventy: build once",
+      "detail": "Build _site once so wrangler has something to serve (works on a fresh clone).",
+      "type": "shell",
+      "command": "npx @11ty/eleventy",
+      "problemMatcher": []
+    },
     {
       "label": "eleventy: watch",
       "detail": "Rebuild _site whenever a source file changes.",
@@ -28,16 +38,18 @@
     },
     {
       "label": "wrangler: pages dev",
-      "detail": "Serve _site with Cloudflare Pages Functions (builds once first for a clean clone).",
+      "detail": "Serve _site with Cloudflare Pages Functions.",
       "type": "shell",
-      "command": "npx @11ty/eleventy && npx wrangler pages dev _site --live-reload --port 8788",
+      "command": "npx wrangler pages dev _site --live-reload --port 8788",
       "isBackground": true,
+      "dependsOn": ["eleventy: build once"],
+      "dependsOrder": "sequence",
       "problemMatcher": {
         "owner": "wrangler",
         "pattern": { "regexp": "^(ERROR|✘).*(.*)$", "message": 2 },
         "background": {
           "activeOnStart": true,
-          "beginsPattern": "wrangler|Compiling|Building",
+          "beginsPattern": "wrangler|Compiling|Building|Starting",
           "endsPattern": "Ready on|localhost:8788"
         }
       },

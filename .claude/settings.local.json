@@ -15,7 +15,12 @@
       "Bash(python -c \"import yaml,sys; d=yaml.safe_load\\(open\\('.pages.yml'\\)\\); print\\('YAML OK'\\); print\\('entries:', [c['name'] for c in d['content']]\\); print\\('media:', d['media']\\)\")",
       "Bash(node -e ' *)",
       "WebFetch(domain:raw.githubusercontent.com)",
-      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('_data/nav.json','utf8'\\)\\).links.forEach\\(l=>console.log\\(\\(l.label+''\\).padEnd\\(16\\),l.url\\)\\)\")"
+      "Bash(node -e \"JSON.parse\\(require\\('fs'\\).readFileSync\\('_data/nav.json','utf8'\\)\\).links.forEach\\(l=>console.log\\(\\(l.label+''\\).padEnd\\(16\\),l.url\\)\\)\")",
+      "Bash(cp .eleventy.js .eleventy.js.bak)",
+      "Bash(cp .eleventy.debug.js .eleventy.js)",
+      "Bash(npx @11ty/eleventy --incremental)",
+      "Bash(cp _data/nav.json _data/nav.json.bak)",
+      "Bash(node -e \"console.log\\(JSON.parse\\(require\\('fs'\\).readFileSync\\('_data/nav.json','utf8'\\)\\).links.length+' links'\\)\")"
     ]
   }
 }

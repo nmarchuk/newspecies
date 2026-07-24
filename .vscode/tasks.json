@@ -1,0 +1,55 @@
+{
+  // Local dev that runs the Cloudflare Pages Functions (so /feed works),
+  // unlike `eleventy --serve` which only serves the static build.
+  // Run it: Terminal > Run Task… > "Dev: site + /feed (Cloudflare)"
+  //   or Ctrl+Shift+B (it's the default build task).
+  // The site is served at http://localhost:8788
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "eleventy: watch",
+      "detail": "Rebuild _site whenever a source file changes.",
+      "type": "shell",
+      "command": "npx @11ty/eleventy --watch",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "eleventy",
+        "pattern": {
+          "regexp": "^\\[11ty\\].*(error|Error)(.*)$",
+          "message": 2
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "\\[11ty\\]",
+          "endsPattern": "Wrote|Copied|Watching"
+        }
+      },
+      "presentation": { "group": "cf-dev", "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "wrangler: pages dev",
+      "detail": "Serve _site with Cloudflare Pages Functions (builds once first for a clean clone).",
+      "type": "shell",
+      "command": "npx @11ty/eleventy && npx wrangler pages dev _site --live-reload --port 8788",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "wrangler",
+        "pattern": { "regexp": "^(ERROR|✘).*(.*)$", "message": 2 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "wrangler|Compiling|Building",
+          "endsPattern": "Ready on|localhost:8788"
+        }
+      },
+      "presentation": { "group": "cf-dev", "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "Dev: site + /feed (Cloudflare)",
+      "detail": "Watch-build with Eleventy and serve with wrangler so /feed works locally.",
+      "dependsOn": ["eleventy: watch", "wrangler: pages dev"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}
